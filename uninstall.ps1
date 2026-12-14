@@ -10,7 +10,7 @@
 #
 # Plugin-install users should use Claude Code's own command instead:
 #   /plugin uninstall claude-seo@agricidaniel-claude-seo
-#   /plugin marketplace remove AgriciDaniel/claude-seo
+#   /plugin marketplace remove agricidaniel-claude-seo
 
 $ErrorActionPreference = "Stop"
 
@@ -19,8 +19,8 @@ function Write-Color($Color, $Text) {
 }
 
 function Main {
-    $SkillDir = Join-Path $env:USERPROFILE ".claude" "skills"
-    $AgentDir = Join-Path $env:USERPROFILE ".claude" "agents"
+    $SkillDir = Join-Path (Join-Path $env:USERPROFILE ".claude") "skills"
+    $AgentDir = Join-Path (Join-Path $env:USERPROFILE ".claude") "agents"
 
     Write-Color Cyan "=== Uninstalling claude-seo ==="
     Write-Host ""

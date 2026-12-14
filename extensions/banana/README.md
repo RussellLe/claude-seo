@@ -10,7 +10,7 @@ banana Creative Director pipeline.
 > for SEO-specific use cases. Install the standalone skill for general-purpose image generation.
 
 - **Claude SEO** installed (`~/.claude/skills/seo/`)
-- **Node.js 20+** with npx
+- **Node.js 22+** with npx
 - **Google AI API key** (free at [aistudio.google.com/apikey](https://aistudio.google.com/apikey))
 - **ImageMagick** (optional, for post-processing)
 
@@ -24,7 +24,7 @@ The installer will:
 1. Verify Claude SEO is installed
 2. Prompt for your Google AI API key (if nanobanana-mcp not already configured)
 3. Install the `seo-image-gen` skill and agent
-4. Configure the MCP server in `~/.claude/settings.json`
+4. Configure the MCP server in `~/.claude.json`
 
 ## Commands
 
@@ -39,7 +39,7 @@ The installer will:
 
 CSV batch planning helper:
 ```bash
-claude-seo run --extension banana batch.py --csv requests.csv --model "$NANOBANANA_MODEL"
+"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run --extension banana batch.py --csv requests.csv --model "$NANOBANANA_MODEL"
 ```
 
 ## Use Case Defaults
@@ -69,7 +69,7 @@ an optimized prompt using a proven 6-component Reasoning Brief system:
 ## Post-Generation SEO Checklist
 
 After every generation, Claude provides:
-- Alt text suggestion (keyword-rich, descriptive)
+- Alt text suggestion (descriptive, names the subject)
 - SEO-friendly file naming convention
 - WebP conversion command
 - ImageObject schema snippet

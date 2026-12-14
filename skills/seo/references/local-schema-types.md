@@ -87,14 +87,14 @@ Per Google Developers documentation (updated December 10, 2025, Confirmed).
 
 | Property | Type | Notes |
 |----------|------|-------|
-| `aggregateRating` | AggregateRating | Rating summary with reviewCount |
+| `aggregateRating` | AggregateRating | Rating summary with reviewCount. Check the market's rules first, see Healthcare below |
 | `geo` | GeoCoordinates | **Minimum 5 decimal places** (Confirmed, ~1.1m accuracy) |
 | `openingHoursSpecification` | OpeningHoursSpecification | Standard, late-night, 24h, seasonal |
 | `telephone` | Text | Must match GBP and page NAP |
 | `url` | URL | Canonical URL for this location |
 | `priceRange` | Text | Under 100 characters |
 | `image` | URL | Business photo |
-| `review` | Review | Individual reviews |
+| `review` | Review | Individual reviews. Check the market's rules first, see Healthcare below |
 | `department` | LocalBusiness | For nested departments (auto dealers) |
 | `menu` | URL or Menu | Restaurants only |
 | `servesCuisine` | Text | Restaurants only |
@@ -127,6 +127,8 @@ MedicalClinic (or Hospital, Dentist)
   + sameAs: link to NPI Registry entry and medical board page
 ```
 **HIPAA constraint**: Cannot confirm/deny reviewer is a patient in review responses. Fine precedent: $30,000 (Manasa Health Center, 2023).
+
+**Jurisdiction check before `aggregateRating` or `review`**: some healthcare advertising regimes restrict a provider displaying or reproducing reviews or ratings about itself, separately from Google's eligibility rules. Singapore is one: Healthcare Services (Advertisement) Regulations 2021 reg 14(1) says a licensee "must not display, publish or disseminate a review or testimonial, or an endorsement" except as reg 14 allows (organic patient reviews given directly to it, not reproduced), and reg 2 counts "an opinion, expressed using a numerical or other system of rating" as a review. Confirm the market's rules (with counsel; this is not legal advice) before recommending either property. Details: `seo-schema` "RESTRICTED BY JURISDICTION".
 
 ### Legal
 ```
@@ -190,41 +192,4 @@ Cars.com, AutoTrader, CarGurus, DealerRater (reviews syndicate to Cars.com + OEM
 
 ---
 
-## Multi-Location Schema Pattern
-
-```json
-// Homepage: Organization with branchOf references
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "@id": "https://example.com/#org",
-  "name": "Brand Name",
-  "url": "https://example.com"
-}
-
-// Each location page: individual LocalBusiness
-{
-  "@context": "https://schema.org",
-  "@type": "Dentist",
-  "@id": "https://example.com/locations/downtown/#location",
-  "name": "Brand Name - Downtown",
-  "branchOf": { "@id": "https://example.com/#org" },
-  "address": { ... },
-  "geo": { "latitude": "40.71234", "longitude": "-74.00567" },
-  "telephone": "+1-555-123-4567",
-  "openingHoursSpecification": [ ... ]
-}
-```
-
-Use `@id` for unique identifiers per location. Subdirectory structure recommended: `domain.com/locations/city-name/` (subdirectory consolidates link equity better than subdomain, Bruce Clay study: 50%+ traffic lift).
-
----
-
-## Deprecated/Invalid Local Schema
-
-| Type | Status | Date | Use Instead |
-|------|--------|------|-------------|
-| `Attorney` | Deprecated by Schema.org | -- | `LegalService` + `Person` |
-| `VehicleListing` | Rich results removed | June 12, 2025 | `Car` + `Offer` |
-| `HowTo` | Rich results removed | September 2023 | None |
-| `SpecialAnnouncement` | Deprecated | July 31, 2025 | None |
+Multi-location schema pattern and deprecated or invalid local schema: `local-schema-multilocation.md`.
